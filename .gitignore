@@ -29,6 +29,7 @@ media/
 
 *.md
 !README.md
+OAUTH_GUIDE.md
 *.zip
 
 .vscode/

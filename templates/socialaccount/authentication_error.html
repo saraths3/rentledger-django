@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block title %}Sign-in Error | RentLedger{% endblock %}
+
+{% block content %}
+  <section class="form-card">
+    <div class="form-head">
+      <h1>Google sign-in failed</h1>
+      <p class="subtitle">We could not complete authentication with Google. Please try again.</p>
+    </div>
+    <div class="form-actions">
+      <a href="{% url 'login' %}" class="btn btn-primary">Back to sign in</a>
+    </div>
+  </section>
+{% endblock %}

@@ -28,6 +28,7 @@ staticfiles/
 media/
 
 *.md
+!README.md
 *.zip
 
 .vscode/

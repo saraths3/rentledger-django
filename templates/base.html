@@ -1,0 +1,102 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}RentLedger{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}?v=4">
+</head>
+<body>
+  <div class="kasavu-stripe" aria-hidden="true"></div>
+  <header class="site-header">
+    <nav class="nav container">
+      <div class="nav-left">
+        <a class="brand" href="{% url 'property_list' %}">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect width="24" height="24" rx="6" fill="#14452f"/>
+            <path d="M5.5 11.2L12 6.5L18.5 11.2" stroke="#d4af57" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M7.5 16.8V11.2L12 8L16.5 11.2V16.8H13.6V13.2H10.4V16.8H7.5Z" fill="#faf8f2"/>
+          </svg>
+          <span>RentLedger</span>
+        </a>
+        <div class="nav-primary">
+          <a class="nav-link" href="{% url 'property_list' %}">Explore</a>
+          {% if user.is_authenticated %}
+            {% if user.role == "Landlord" %}
+              <a class="nav-link" href="{% url 'dashboard' %}">Dashboard</a>
+              <a class="nav-link" href="{% url 'property_create' %}">List a home</a>
+            {% else %}
+              <a class="nav-link" href="{% url 'my_requests' %}">My requests</a>
+            {% endif %}
+            <a class="nav-link" href="{% url 'profile' %}">Profile</a>
+          {% endif %}
+        </div>
+      </div>
+
+      <div class="nav-right">
+        {% if user.is_authenticated %}
+          <a class="user-chip" href="{% url 'profile' %}">
+            <span class="avatar-dot">{{ user.full_name|default:user.email|slice:":1"|upper }}</span>
+            <span class="user-email">{{ user.full_name|default:user.email }}</span>
+            <span class="user-role">{{ user.role }}</span>
+          </a>
+          <form class="inline-form" method="post" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-ghost btn-sm">Sign out</button>
+          </form>
+        {% else %}
+          <a class="nav-link" href="{% url 'login' %}">Sign in</a>
+          <a class="btn btn-primary btn-sm" href="{% url 'register' %}">Create account</a>
+        {% endif %}
+      </div>
+    </nav>
+  </header>
+
+  <main class="{% block main_class %}container main-content{% endblock %}">
+    {% if messages %}
+      <div class="{% block message_wrap_class %}{% endblock %}">
+        <ul class="messages" role="status">
+          {% for message in messages %}
+            <li class="message message-{{ message.tags }}">{{ message }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+    {% endif %}
+
+    {% block content %}{% endblock %}
+  </main>
+
+  {% block footer %}
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <a class="brand footer-brand" href="{% url 'property_list' %}">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect width="24" height="24" rx="6" fill="#14452f"/>
+              <path d="M5.5 11.2L12 6.5L18.5 11.2" stroke="#d4af57" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M7.5 16.8V11.2L12 8L16.5 11.2V16.8H13.6V13.2H10.4V16.8H7.5Z" fill="#faf8f2"/>
+            </svg>
+            <span>RentLedger</span>
+          </a>
+          <p class="footer-copy">Warm, simple apartment rentals across Kerala.</p>
+        </div>
+        <div class="footer-links">
+          <a href="{% url 'property_list' %}">Explore listings</a>
+          {% if user.is_authenticated %}
+            <a href="{% url 'profile' %}">Profile</a>
+            {% if user.role == "Landlord" %}
+              <a href="{% url 'dashboard' %}">Landlord dashboard</a>
+            {% else %}
+              <a href="{% url 'my_requests' %}">My requests</a>
+            {% endif %}
+          {% else %}
+            <a href="{% url 'login' %}">Sign in</a>
+            <a href="{% url 'register' %}">Create account</a>
+          {% endif %}
+        </div>
+      </div>
+    </footer>
+  {% endblock %}
+</body>
+</html>

@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+
+{% block title %}{% if is_edit %}Edit Listing{% else %}List a Home{% endif %} | RentLedger{% endblock %}
+
+{% block content %}
+  <div class="breadcrumb">
+    <a href="{% url 'dashboard' %}">&larr; Back to dashboard</a>
+  </div>
+
+  <section class="form-card form-card-wide">
+    <div class="form-head">
+      <h1>{% if is_edit %}Edit listing{% else %}List a home{% endif %}</h1>
+      <p class="subtitle">
+        {% if is_edit %}
+          Update details for {{ prop.title }}.
+        {% else %}
+          Publish your apartment so tenants can browse and send requests.
+        {% endif %}
+      </p>
+    </div>
+
+    <form method="post" novalidate>
+      {% csrf_token %}
+      {% if form.non_field_errors %}
+        <div class="alert alert-error">{{ form.non_field_errors }}</div>
+      {% endif %}
+
+      <div class="field-group">
+        <label for="{{ form.title.id_for_label }}">{{ form.title.label }}</label>
+        {{ form.title }}
+        {% if form.title.errors %}<div class="field-errors">{{ form.title.errors }}</div>{% endif %}
+      </div>
+
+      <div class="form-row-2">
+        <div class="field-group">
+          <label for="{{ form.location.id_for_label }}">{{ form.location.label }}</label>
+          {{ form.location }}
+          {% if form.location.errors %}<div class="field-errors">{{ form.location.errors }}</div>{% endif %}
+        </div>
+        <div class="field-group">
+          <label for="{{ form.price.id_for_label }}">Monthly rent (&#8377;)</label>
+          {{ form.price }}
+          {% if form.price.errors %}<div class="field-errors">{{ form.price.errors }}</div>{% endif %}
+        </div>
+      </div>
+
+      <div class="form-row-3">
+        <div class="field-group">
+          <label for="{{ form.bedrooms.id_for_label }}">{{ form.bedrooms.label }}</label>
+          {{ form.bedrooms }}
+          {% if form.bedrooms.errors %}<div class="field-errors">{{ form.bedrooms.errors }}</div>{% endif %}
+        </div>
+        <div class="field-group">
+          <label for="{{ form.bathrooms.id_for_label }}">{{ form.bathrooms.label }}</label>
+          {{ form.bathrooms }}
+          {% if form.bathrooms.errors %}<div class="field-errors">{{ form.bathrooms.errors }}</div>{% endif %}
+        </div>
+        <div class="field-group">
+          <label for="{{ form.area_sqft.id_for_label }}">Area (sq ft)</label>
+          {{ form.area_sqft }}
+          {% if form.area_sqft.errors %}<div class="field-errors">{{ form.area_sqft.errors }}</div>{% endif %}
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label for="{{ form.description.id_for_label }}">{{ form.description.label }}</label>
+        {{ form.description }}
+        {% if form.description.errors %}<div class="field-errors">{{ form.description.errors }}</div>{% endif %}
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary">
+          {% if is_edit %}Save changes{% else %}Publish listing{% endif %}
+        </button>
+        <a href="{% url 'dashboard' %}" class="btn btn-ghost">Cancel</a>
+      </div>
+    </form>
+  </section>
+{% endblock %}

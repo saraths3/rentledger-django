@@ -1,0 +1,160 @@
+{% extends "base.html" %}
+{% load static humanize %}
+
+{% block title %}Dashboard | RentLedger{% endblock %}
+
+{% block content %}
+  <section class="page-head split-head">
+    <div>
+      <h1>Landlord dashboard</h1>
+      <p class="subtitle">Manage your active homes and respond to incoming tenant requests.</p>
+    </div>
+    <a href="{% url 'property_create' %}" class="btn btn-primary">List a home</a>
+  </section>
+
+  <section class="stats-grid">
+    <div class="stat-card">
+      <span class="stat-label">Active listings</span>
+      <span class="stat-value">{{ stats.properties }}</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-label">Pending requests</span>
+      <span class="stat-value">{{ stats.pending }}</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-label">Accepted</span>
+      <span class="stat-value">{{ stats.accepted }}</span>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="section-bar">
+      <h2>Your listings</h2>
+      <span class="subtle">{{ properties|length }} total</span>
+    </div>
+    {% if properties %}
+      <div class="card-grid">
+        {% for prop in properties %}
+          <article class="listing-card">
+            <a class="media-link" href="{% url 'property_detail' prop.id %}">
+              <div class="media-frame">
+                {% if prop.image %}
+                  <img src="{% static 'images/'|add:prop.image %}" alt="{{ prop.title }}" loading="lazy">
+                {% else %}
+                  <div class="media-fallback">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                      <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5Z"/>
+                    </svg>
+                  </div>
+                {% endif %}
+                <span class="badge badge-overlay badge-neutral">
+                  {{ prop.request_count }} request{{ prop.request_count|pluralize }}
+                </span>
+              </div>
+            </a>
+            <div class="card-body">
+              <div class="card-header">
+                <h3>
+                  <a href="{% url 'property_detail' prop.id %}">{{ prop.title }}</a>
+                </h3>
+                <span class="price-inline">&#8377;{{ prop.price|floatformat:0|intcomma }}<small>/mo</small></span>
+              </div>
+              <p class="location-line">{{ prop.location }}</p>
+              <p class="specs-line">
+                {% if prop.bedrooms == 0 %}Studio{% else %}{{ prop.bedrooms }} bd{% endif %}
+                · {{ prop.bathrooms }} ba
+                · {{ prop.area_sqft|intcomma }} sq ft
+              </p>
+            </div>
+            <div class="card-footer">
+              <a href="{% url 'property_edit' prop.id %}" class="btn btn-secondary btn-sm">Edit</a>
+              <form class="inline-form" method="post" action="{% url 'property_delete' prop.id %}">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-danger-outline btn-sm">Delete</button>
+              </form>
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="empty-state">
+        <h3>No listings yet</h3>
+        <p>Publish your first apartment to start receiving tenant requests.</p>
+        <a href="{% url 'property_create' %}" class="btn btn-primary btn-sm">List a home</a>
+      </div>
+    {% endif %}
+  </section>
+
+  <section class="panel">
+    <div class="section-bar">
+      <h2>Rental requests</h2>
+      <span class="subtle">{{ rental_requests|length }} total</span>
+    </div>
+    {% if rental_requests %}
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Home</th>
+              <th>Applicant</th>
+              <th>Submitted</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for req in rental_requests %}
+              <tr>
+                <td>
+                  <div class="table-property">
+                    <div class="thumb-wrap">
+                      {% if req.property.image %}
+                        <img src="{% static 'images/'|add:req.property.image %}" alt="{{ req.property.title }}">
+                      {% else %}
+                        <div class="thumb-fallback"></div>
+                      {% endif %}
+                    </div>
+                    <div>
+                      <a class="table-link" href="{% url 'property_detail' req.property.id %}">{{ req.property.title }}</a>
+                      <div class="subtle">{{ req.property.location }}</div>
+                    </div>
+                  </div>
+                </td>
+                <td>
+                  <div class="applicant-cell">
+                    <span class="avatar-dot">{{ req.tenant.email|slice:":1"|upper }}</span>
+                    <span>{{ req.tenant.email }}</span>
+                  </div>
+                </td>
+                <td class="subtle">{{ req.created_at|date:"M j, Y" }}</td>
+                <td>
+                  <span class="badge badge-{{ req.status|lower }}">{{ req.status }}</span>
+                </td>
+                <td>
+                  {% if req.status == "Pending" %}
+                    <div class="action-group">
+                      <form class="inline-form" method="post" action="{% url 'update_request_status' req.id 'accept' %}">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-accept btn-sm">Accept</button>
+                      </form>
+                      <form class="inline-form" method="post" action="{% url 'update_request_status' req.id 'reject' %}">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-danger-outline btn-sm">Reject</button>
+                      </form>
+                    </div>
+                  {% else %}
+                    <span class="subtle">Reviewed</span>
+                  {% endif %}
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <div class="empty-state compact-empty">
+        <p>No incoming rental requests yet.</p>
+      </div>
+    {% endif %}
+  </section>
+{% endblock %}

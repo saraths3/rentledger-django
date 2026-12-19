@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+
+{% block title %}Profile | RentLedger{% endblock %}
+
+{% block content %}
+  <section class="profile-header">
+    <div class="profile-identity">
+      <span class="avatar-xl">{{ user.full_name|default:user.email|slice:":1"|upper }}</span>
+      <div>
+        <h1>{{ user.full_name|default:user.email }}</h1>
+        <p class="profile-meta">
+          <span>{{ user.email }}</span>
+          <span class="badge badge-neutral">{{ user.role }}</span>
+          <span>Member since {{ user.created_at|date:"M j, Y" }}</span>
+        </p>
+      </div>
+    </div>
+    {% if user.role == "Landlord" %}
+      <a href="{% url 'dashboard' %}" class="btn btn-secondary">Back to dashboard</a>
+    {% else %}
+      <a href="{% url 'my_requests' %}" class="btn btn-secondary">My requests</a>
+    {% endif %}
+  </section>
+
+  <section class="stats-grid">
+    <div class="stat-card">
+      <span class="stat-label">Account role</span>
+      <span class="stat-value">{{ user.role }}</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-label">{{ stats.primary_label }}</span>
+      <span class="stat-value">{{ stats.primary_value }}</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-label">{{ stats.secondary_label }}</span>
+      <span class="stat-value">{{ stats.secondary_value }}</span>
+    </div>
+  </section>
+
+  <div class="detail-layout">
+    <section class="form-card form-card-wide">
+      <div class="form-head">
+        <h2>Profile details</h2>
+        <p class="subtitle">Keep your contact details up to date for rental requests.</p>
+      </div>
+
+      <form method="post" novalidate>
+        {% csrf_token %}
+        {% if form.non_field_errors %}
+          <div class="alert alert-error">{{ form.non_field_errors }}</div>
+        {% endif %}
+        <div class="form-row-2">
+          <div class="field-group">
+            <label for="{{ form.full_name.id_for_label }}">{{ form.full_name.label }}</label>
+            {{ form.full_name }}
+            {% if form.full_name.errors %}<div class="field-errors">{{ form.full_name.errors }}</div>{% endif %}
+          </div>
+          <div class="field-group">
+            <label for="{{ form.phone.id_for_label }}">{{ form.phone.label }}</label>
+            {{ form.phone }}
+            {% if form.phone.errors %}<div class="field-errors">{{ form.phone.errors }}</div>{% endif %}
+          </div>
+        </div>
+        <div class="field-group">
+          <label for="{{ form.email.id_for_label }}">{{ form.email.label }}</label>
+          {{ form.email }}
+          {% if form.email.errors %}<div class="field-errors">{{ form.email.errors }}</div>{% endif %}
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Save changes</button>
+        </div>
+      </form>
+    </section>
+
+    <aside class="panel-card detail-sidebar">
+      <div class="form-head">
+        <h2>Sign-in &amp; security</h2>
+        <p class="subtitle">Manage how you access your RentLedger account.</p>
+      </div>
+      <div class="status-box">
+        <span class="subtle">Sign-in method</span>
+        <span class="badge badge-neutral">
+          {% if has_password %}Email &amp; password{% else %}Google{% endif %}
+        </span>
+      </div>
+      {% if has_password %}
+        <a href="{% url 'change_password' %}" class="btn btn-secondary btn-block">Change password</a>
+      {% else %}
+        <p class="sidebar-note">This account signs in through Google. No local password is set.</p>
+      {% endif %}
+    </aside>
+  </div>
+{% endblock %}

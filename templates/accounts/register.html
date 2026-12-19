@@ -9,7 +9,7 @@
 {% block content %}
   <div class="auth-split">
     <section class="auth-pane">
-      <div class="auth-inner">
+      <div class="auth-card">
         <div class="form-head">
           <h1>Create your account</h1>
           <p class="subtitle">Join as a tenant or list your own apartments.</p>
@@ -54,10 +54,12 @@
     </section>
 
     <aside class="auth-visual">
-      <img src="{% static 'images/parkview.jpg' %}" alt="Minimal Scandinavian apartment facing a park">
-      <div class="auth-caption">
-        <p class="caption-quote">List apartments across Kerala or request your next home in minutes.</p>
-        <span>RentLedger</span>
+      <div class="auth-photo-card">
+        <img src="{% static 'images/parkview.jpg' %}" alt="Minimal Scandinavian apartment facing a park">
+        <div class="auth-caption">
+          <p class="caption-quote">List apartments across Kerala or request your next home in minutes.</p>
+          <span>RentLedger</span>
+        </div>
       </div>
     </aside>
   </div>

@@ -9,7 +9,7 @@
 {% block content %}
   <div class="auth-split">
     <section class="auth-pane">
-      <div class="auth-inner">
+      <div class="auth-card">
         <div class="form-head">
           <h1>Welcome back</h1>
           <p class="subtitle">Sign in to manage listings or track rental requests.</p>
@@ -61,10 +61,12 @@
     </section>
 
     <aside class="auth-visual">
-      <img src="{% static 'images/harbor.jpg' %}" alt="Bright modern apartment interior">
-      <div class="auth-caption">
-        <p class="caption-quote">Calm coastal homes across Kerala, simple rupee pricing, direct owner conversations.</p>
-        <span>RentLedger</span>
+      <div class="auth-photo-card">
+        <img src="{% static 'images/harbor.jpg' %}" alt="Bright modern apartment interior">
+        <div class="auth-caption">
+          <p class="caption-quote">Calm coastal homes across Kerala, simple rupee pricing, direct owner conversations.</p>
+          <span>RentLedger</span>
+        </div>
       </div>
     </aside>
   </div>

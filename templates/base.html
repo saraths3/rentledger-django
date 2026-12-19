@@ -3,51 +3,45 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>{% block title %}RentLedger{% endblock %}</title>
-  <link rel="stylesheet" href="{% static 'css/style.css' %}?v=4">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400..600,0..1,0&display=swap">
+  <link rel="stylesheet" href="{% static 'css/base.css' %}?v=6">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}?v=6">
 </head>
-<body>
+<body class="{% if user.is_authenticated %}has-bottom-nav{% endif %}">
   <div class="kasavu-stripe" aria-hidden="true"></div>
+
   <header class="site-header">
     <nav class="nav container">
-      <div class="nav-left">
-        <a class="brand" href="{% url 'property_list' %}">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <rect width="24" height="24" rx="6" fill="#14452f"/>
-            <path d="M5.5 11.2L12 6.5L18.5 11.2" stroke="#d4af57" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M7.5 16.8V11.2L12 8L16.5 11.2V16.8H13.6V13.2H10.4V16.8H7.5Z" fill="#faf8f2"/>
+      <a class="brand" href="{% url 'property_list' %}">
+        <span class="brand-badge" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M5 11.4L12 6.2L19 11.4" stroke="#d4af57" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M7.5 17.5V11.2L12 7.8L16.5 11.2V17.5H13.6V13.4H10.4V17.5H7.5Z" fill="#faf8f2"/>
           </svg>
-          <span>RentLedger</span>
-        </a>
-        <div class="nav-primary">
-          <a class="nav-link" href="{% url 'property_list' %}">Explore</a>
-          {% if user.is_authenticated %}
-            {% if user.role == "Landlord" %}
-              <a class="nav-link" href="{% url 'dashboard' %}">Dashboard</a>
-              <a class="nav-link" href="{% url 'property_create' %}">List a home</a>
-            {% else %}
-              <a class="nav-link" href="{% url 'my_requests' %}">My requests</a>
-            {% endif %}
-            <a class="nav-link" href="{% url 'profile' %}">Profile</a>
-          {% endif %}
-        </div>
-      </div>
+        </span>
+        <span>RentLedger</span>
+      </a>
 
-      <div class="nav-right">
+      <div class="nav-actions">
         {% if user.is_authenticated %}
-          <a class="user-chip" href="{% url 'profile' %}">
+          <a class="user-chip" href="{% url 'profile' %}" aria-label="Profile">
             <span class="avatar-dot">{{ user.full_name|default:user.email|slice:":1"|upper }}</span>
             <span class="user-email">{{ user.full_name|default:user.email }}</span>
             <span class="user-role">{{ user.role }}</span>
           </a>
           <form class="inline-form" method="post" action="{% url 'logout' %}">
             {% csrf_token %}
-            <button type="submit" class="btn btn-ghost btn-sm">Sign out</button>
+            <button type="submit" class="btn btn-icon btn-ghost" title="Sign out" aria-label="Sign out">
+              <span class="ms" aria-hidden="true">logout</span>
+            </button>
           </form>
         {% else %}
           <a class="nav-link" href="{% url 'login' %}">Sign in</a>
-          <a class="btn btn-primary btn-sm" href="{% url 'register' %}">Create account</a>
+          <a class="btn btn-primary btn-sm nav-cta" href="{% url 'register' %}">Create account</a>
         {% endif %}
       </div>
     </nav>
@@ -58,7 +52,10 @@
       <div class="{% block message_wrap_class %}{% endblock %}">
         <ul class="messages" role="status">
           {% for message in messages %}
-            <li class="message message-{{ message.tags }}">{{ message }}</li>
+            <li class="message message-{{ message.tags }}">
+              <span class="ms ms-sm" aria-hidden="true">{% if "error" in message.tags %}error{% elif "success" in message.tags %}check_circle{% else %}info{% endif %}</span>
+              <span>{{ message }}</span>
+            </li>
           {% endfor %}
         </ul>
       </div>
@@ -69,27 +66,29 @@
 
   {% block footer %}
     <footer class="site-footer">
-      <div class="container footer-grid">
-        <div>
-          <a class="brand footer-brand" href="{% url 'property_list' %}">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <rect width="24" height="24" rx="6" fill="#14452f"/>
-              <path d="M5.5 11.2L12 6.5L18.5 11.2" stroke="#d4af57" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M7.5 16.8V11.2L12 8L16.5 11.2V16.8H13.6V13.2H10.4V16.8H7.5Z" fill="#faf8f2"/>
-            </svg>
+      <div class="container footer-card">
+        <div class="footer-brand-block">
+          <a class="brand" href="{% url 'property_list' %}">
+            <span class="brand-badge brand-badge-sm" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                <path d="M5 11.4L12 6.2L19 11.4" stroke="#d4af57" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M7.5 17.5V11.2L12 7.8L16.5 11.2V17.5H13.6V13.4H10.4V17.5H7.5Z" fill="#faf8f2"/>
+              </svg>
+            </span>
             <span>RentLedger</span>
           </a>
           <p class="footer-copy">Warm, simple apartment rentals across Kerala.</p>
         </div>
         <div class="footer-links">
-          <a href="{% url 'property_list' %}">Explore listings</a>
+          <a href="{% url 'property_list' %}">Explore</a>
           {% if user.is_authenticated %}
-            <a href="{% url 'profile' %}">Profile</a>
             {% if user.role == "Landlord" %}
-              <a href="{% url 'dashboard' %}">Landlord dashboard</a>
+              <a href="{% url 'dashboard' %}">Dashboard</a>
+              <a href="{% url 'property_create' %}">List a home</a>
             {% else %}
               <a href="{% url 'my_requests' %}">My requests</a>
             {% endif %}
+            <a href="{% url 'profile' %}">Profile</a>
           {% else %}
             <a href="{% url 'login' %}">Sign in</a>
             <a href="{% url 'register' %}">Create account</a>
@@ -98,5 +97,62 @@
       </div>
     </footer>
   {% endblock %}
+
+  {% if user.is_authenticated %}
+    {% with route=request.resolver_match.url_name %}
+      <nav class="bottom-nav-wrap" aria-label="Bottom navigation">
+        <div class="bottom-nav">
+          <a
+            href="{% url 'property_list' %}"
+            class="bottom-item {% if route == 'property_list' or route == 'property_detail' %}is-active{% endif %}"
+          >
+            <span class="ms" aria-hidden="true">home</span>
+            <span class="bottom-label">Explore</span>
+          </a>
+
+          {% if user.role == "Landlord" %}
+            <a
+              href="{% url 'dashboard' %}"
+              class="bottom-item {% if route == 'dashboard' %}is-active{% endif %}"
+            >
+              <span class="ms" aria-hidden="true">space_dashboard</span>
+              <span class="bottom-label">Dashboard</span>
+            </a>
+            <a
+              href="{% url 'property_create' %}"
+              class="bottom-item {% if route == 'property_create' or route == 'property_edit' %}is-active{% endif %}"
+            >
+              <span class="ms" aria-hidden="true">add_home</span>
+              <span class="bottom-label">List</span>
+            </a>
+          {% else %}
+            <a
+              href="{% url 'my_requests' %}"
+              class="bottom-item {% if route == 'my_requests' %}is-active{% endif %}"
+            >
+              <span class="ms" aria-hidden="true">inbox</span>
+              <span class="bottom-label">Requests</span>
+            </a>
+          {% endif %}
+
+          <a
+            href="{% url 'profile' %}"
+            class="bottom-item {% if route == 'profile' or route == 'change_password' %}is-active{% endif %}"
+          >
+            <span class="ms" aria-hidden="true">person</span>
+            <span class="bottom-label">Profile</span>
+          </a>
+
+          <form class="bottom-form" method="post" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button type="submit" class="bottom-item bottom-logout" aria-label="Sign out">
+              <span class="ms" aria-hidden="true">logout</span>
+              <span class="bottom-label">Exit</span>
+            </button>
+          </form>
+        </div>
+      </nav>
+    {% endwith %}
+  {% endif %}
 </body>
 </html>

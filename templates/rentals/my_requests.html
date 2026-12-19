@@ -9,28 +9,40 @@
       <h1>My requests</h1>
       <p class="subtitle">Track every apartment application and landlord response.</p>
     </div>
-    <a href="{% url 'property_list' %}" class="btn btn-secondary">Explore listings</a>
+    <a href="{% url 'property_list' %}" class="btn btn-secondary">
+      <span class="ms ms-sm" aria-hidden="true">explore</span>
+      <span>Explore listings</span>
+    </a>
   </section>
 
   <section class="stats-grid">
     <div class="stat-card">
-      <span class="stat-label">Total sent</span>
-      <span class="stat-value">{{ stats.total }}</span>
+      <span class="stat-icon" aria-hidden="true"><span class="ms">inbox</span></span>
+      <div>
+        <span class="stat-label">Total sent</span>
+        <span class="stat-value">{{ stats.total }}</span>
+      </div>
     </div>
     <div class="stat-card">
-      <span class="stat-label">Pending</span>
-      <span class="stat-value">{{ stats.pending }}</span>
+      <span class="stat-icon stat-icon-amber" aria-hidden="true"><span class="ms">hourglass_top</span></span>
+      <div>
+        <span class="stat-label">Pending</span>
+        <span class="stat-value">{{ stats.pending }}</span>
+      </div>
     </div>
     <div class="stat-card">
-      <span class="stat-label">Accepted</span>
-      <span class="stat-value">{{ stats.accepted }}</span>
+      <span class="stat-icon stat-icon-green" aria-hidden="true"><span class="ms">check_circle</span></span>
+      <div>
+        <span class="stat-label">Accepted</span>
+        <span class="stat-value">{{ stats.accepted }}</span>
+      </div>
     </div>
   </section>
 
   <section class="panel">
     {% if rental_requests %}
       <div class="table-wrap">
-        <table>
+        <table class="responsive-table">
           <thead>
             <tr>
               <th>Home</th>
@@ -44,7 +56,7 @@
           <tbody>
             {% for req in rental_requests %}
               <tr>
-                <td>
+                <td data-label="Home">
                   <div class="table-property">
                     <div class="thumb-wrap">
                       {% if req.property.image %}
@@ -59,13 +71,13 @@
                     </div>
                   </div>
                 </td>
-                <td class="num-cell">&#8377;{{ req.property.price|floatformat:0|intcomma }}/mo</td>
-                <td class="subtle">{{ req.property.landlord.email }}</td>
-                <td class="subtle">{{ req.created_at|date:"M j, Y" }}</td>
-                <td>
+                <td data-label="Rent" class="num-cell">&#8377;{{ req.property.price|floatformat:0|intcomma }}/mo</td>
+                <td data-label="Landlord" class="subtle">{{ req.property.landlord.email }}</td>
+                <td data-label="Requested" class="subtle">{{ req.created_at|date:"M j, Y" }}</td>
+                <td data-label="Status">
                   <span class="badge badge-{{ req.status|lower }}">{{ req.status }}</span>
                 </td>
-                <td>
+                <td data-label="Action">
                   {% if req.status == "Pending" %}
                     <form class="inline-form" method="post" action="{% url 'cancel_request' req.id %}">
                       {% csrf_token %}
@@ -82,6 +94,7 @@
       </div>
     {% else %}
       <div class="empty-state">
+        <span class="empty-icon" aria-hidden="true"><span class="ms ms-lg">inbox</span></span>
         <h3>No requests yet</h3>
         <p>Submit a rental request on any apartment to track it here.</p>
         <a href="{% url 'property_list' %}" class="btn btn-primary btn-sm">Explore listings</a>

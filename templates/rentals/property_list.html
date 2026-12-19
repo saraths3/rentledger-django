@@ -6,7 +6,10 @@
 {% block content %}
   <section class="hero">
     <div class="hero-copy">
-      <span class="hero-kicker">Homes across Kerala</span>
+      <span class="hero-kicker">
+        <span class="ms ms-xs" aria-hidden="true">location_on</span>
+        <span>Homes across Kerala</span>
+      </span>
       <h1>Find a home worth moving to.</h1>
       <p>Calm, sunlit apartments from Kochi to Thiruvananthapuram. Clear rupee pricing and direct owner requests.</p>
     </div>
@@ -14,42 +17,54 @@
     <form class="search-bar" method="get" action="{% url 'property_list' %}">
       <div class="search-segment">
         <label for="location">Location</label>
-        <input
-          id="location"
-          type="text"
-          name="location"
-          value="{{ location }}"
-          placeholder="Search city or area"
-        >
+        <div class="input-with-icon">
+          <span class="ms ms-sm" aria-hidden="true">search</span>
+          <input
+            id="location"
+            type="text"
+            name="location"
+            value="{{ location }}"
+            placeholder="Search city or area"
+          >
+        </div>
       </div>
       <div class="search-divider"></div>
       <div class="search-segment search-sm">
         <label for="max_price">Max rent (&#8377;)</label>
-        <input
-          id="max_price"
-          type="number"
-          name="max_price"
-          value="{{ max_price }}"
-          min="0"
-          step="500"
-          placeholder="Any budget"
-        >
+        <div class="input-with-icon">
+          <span class="ms ms-sm" aria-hidden="true">currency_rupee</span>
+          <input
+            id="max_price"
+            type="number"
+            name="max_price"
+            value="{{ max_price }}"
+            min="0"
+            step="500"
+            placeholder="Any budget"
+          >
+        </div>
       </div>
       <div class="search-divider"></div>
       <div class="search-segment search-xs">
         <label for="beds">Beds</label>
-        <select id="beds" name="beds">
-          <option value="" {% if not beds %}selected{% endif %}>Any</option>
-          <option value="1" {% if beds == "1" %}selected{% endif %}>1+</option>
-          <option value="2" {% if beds == "2" %}selected{% endif %}>2+</option>
-          <option value="3" {% if beds == "3" %}selected{% endif %}>3+</option>
-        </select>
+        <div class="input-with-icon">
+          <span class="ms ms-sm" aria-hidden="true">bed</span>
+          <select id="beds" name="beds">
+            <option value="" {% if not beds %}selected{% endif %}>Any</option>
+            <option value="1" {% if beds == "1" %}selected{% endif %}>1+</option>
+            <option value="2" {% if beds == "2" %}selected{% endif %}>2+</option>
+            <option value="3" {% if beds == "3" %}selected{% endif %}>3+</option>
+          </select>
+        </div>
       </div>
-      <button type="submit" class="btn btn-primary search-btn">Search</button>
+      <button type="submit" class="btn btn-primary search-btn">
+        <span class="ms ms-sm" aria-hidden="true">search</span>
+        <span>Search</span>
+      </button>
     </form>
 
     {% if cities %}
-      <div class="chip-row">
+      <div class="chip-row" aria-label="Filter by city">
         <a class="chip {% if not location %}chip-active{% endif %}" href="{% url 'property_list' %}">All cities</a>
         {% for city in cities %}
           <a
@@ -58,7 +73,10 @@
           >{{ city }}</a>
         {% endfor %}
         {% if location or max_price or beds %}
-          <a class="chip-clear" href="{% url 'property_list' %}">Reset</a>
+          <a class="chip chip-reset" href="{% url 'property_list' %}">
+            <span class="ms ms-xs" aria-hidden="true">close</span>
+            <span>Reset</span>
+          </a>
         {% endif %}
       </div>
     {% endif %}
@@ -66,10 +84,8 @@
 
   <section class="listings-section">
     <div class="section-bar">
-      <h2>
-        {% if location %}Homes in {{ location }}{% else %}Available apartments{% endif %}
-      </h2>
-      <span class="subtle">{{ result_count }} home{{ result_count|pluralize }}</span>
+      <h2>{% if location %}Homes in {{ location }}{% else %}Available apartments{% endif %}</h2>
+      <span class="count-pill">{{ result_count }} home{{ result_count|pluralize }}</span>
     </div>
 
     {% if properties %}
@@ -86,11 +102,10 @@
                   >
                 {% else %}
                   <div class="media-fallback">
-                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-                      <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5Z"/>
-                    </svg>
+                    <span class="ms ms-lg" aria-hidden="true">apartment</span>
                   </div>
                 {% endif %}
+                <span class="price-pill">&#8377;{{ prop.price|floatformat:0|intcomma }}<small>/mo</small></span>
                 {% if is_tenant and prop.user_request_status %}
                   <span class="badge badge-overlay badge-{{ prop.user_request_status|lower }}">
                     {{ prop.user_request_status }}
@@ -100,22 +115,34 @@
             </a>
 
             <div class="card-body">
-              <div class="card-header">
-                <h3>
-                  <a href="{% url 'property_detail' prop.id %}">{{ prop.title }}</a>
-                </h3>
-                <span class="price-inline">&#8377;{{ prop.price|floatformat:0|intcomma }}<small>/mo</small></span>
-              </div>
-              <p class="location-line">{{ prop.location }}</p>
-              <p class="specs-line">
-                {% if prop.bedrooms == 0 %}Studio{% else %}{{ prop.bedrooms }} bd{% endif %}
-                · {{ prop.bathrooms }} ba
-                · {{ prop.area_sqft|intcomma }} sq ft
+              <h3>
+                <a href="{% url 'property_detail' prop.id %}">{{ prop.title }}</a>
+              </h3>
+              <p class="icon-line location-line">
+                <span class="ms ms-xs" aria-hidden="true">location_on</span>
+                <span>{{ prop.location }}</span>
               </p>
+              <div class="spec-chips">
+                <span class="spec-mini">
+                  <span class="ms ms-xs" aria-hidden="true">bed</span>
+                  {% if prop.bedrooms == 0 %}Studio{% else %}{{ prop.bedrooms }} bd{% endif %}
+                </span>
+                <span class="spec-mini">
+                  <span class="ms ms-xs" aria-hidden="true">bathtub</span>
+                  {{ prop.bathrooms }} ba
+                </span>
+                <span class="spec-mini">
+                  <span class="ms ms-xs" aria-hidden="true">square_foot</span>
+                  {{ prop.area_sqft|intcomma }} sq ft
+                </span>
+              </div>
             </div>
 
             <div class="card-footer">
-              <a class="detail-link" href="{% url 'property_detail' prop.id %}">View home</a>
+              <a class="detail-link" href="{% url 'property_detail' prop.id %}">
+                <span>View home</span>
+                <span class="ms ms-xs" aria-hidden="true">arrow_forward</span>
+              </a>
               {% if is_tenant %}
                 {% if prop.user_request_status %}
                   <span class="badge badge-{{ prop.user_request_status|lower }}">
@@ -135,6 +162,7 @@
       </div>
     {% else %}
       <div class="empty-state">
+        <span class="empty-icon" aria-hidden="true"><span class="ms ms-lg">search_off</span></span>
         <h3>No matching apartments</h3>
         <p>Try clearing your filters or searching a different city.</p>
         <a href="{% url 'property_list' %}" class="btn btn-secondary btn-sm">Show all apartments</a>
@@ -144,14 +172,17 @@
 
   <section class="pillars">
     <div class="pillar">
+      <span class="pillar-icon" aria-hidden="true"><span class="ms">verified_user</span></span>
       <h3>Direct from owners</h3>
       <p>Every listing belongs to a registered landlord managing their own properties.</p>
     </div>
     <div class="pillar">
+      <span class="pillar-icon" aria-hidden="true"><span class="ms">bolt</span></span>
       <h3>One-click applications</h3>
       <p>Tenants can request any available home once and track status updates in real time.</p>
     </div>
     <div class="pillar">
+      <span class="pillar-icon" aria-hidden="true"><span class="ms">currency_rupee</span></span>
       <h3>Clear rupee pricing</h3>
       <p>Filter by place, budget, and bedroom count with upfront monthly rent on every card.</p>
     </div>

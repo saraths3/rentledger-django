@@ -4,7 +4,10 @@
 
 {% block content %}
   <div class="breadcrumb">
-    <a href="{% url 'dashboard' %}">&larr; Back to dashboard</a>
+    <a class="back-pill" href="{% url 'dashboard' %}">
+      <span class="ms ms-xs" aria-hidden="true">arrow_back</span>
+      <span>Back to dashboard</span>
+    </a>
   </div>
 
   <section class="form-card form-card-wide">
@@ -70,7 +73,8 @@
 
       <div class="form-actions">
         <button type="submit" class="btn btn-primary">
-          {% if is_edit %}Save changes{% else %}Publish listing{% endif %}
+          <span class="ms ms-sm" aria-hidden="true">{% if is_edit %}save{% else %}publish{% endif %}</span>
+          <span>{% if is_edit %}Save changes{% else %}Publish listing{% endif %}</span>
         </button>
         <a href="{% url 'dashboard' %}" class="btn btn-ghost">Cancel</a>
       </div>

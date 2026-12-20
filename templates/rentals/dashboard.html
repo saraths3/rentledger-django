@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% load static humanize %}
+{% load humanize %}
 
 {% block title %}Dashboard | RentLedger{% endblock %}
 
@@ -51,7 +51,7 @@
             <a class="media-link" href="{% url 'property_detail' prop.id %}">
               <div class="media-frame">
                 {% if prop.image %}
-                  <img src="{% static 'images/'|add:prop.image %}" alt="{{ prop.title }}" loading="lazy">
+                  <img src="{{ prop.image.url }}" alt="{{ prop.title }}" loading="lazy">
                 {% else %}
                   <div class="media-fallback">
                     <span class="ms ms-lg" aria-hidden="true">apartment</span>
@@ -136,7 +136,7 @@
                   <div class="table-property">
                     <div class="thumb-wrap">
                       {% if req.property.image %}
-                        <img src="{% static 'images/'|add:req.property.image %}" alt="{{ req.property.title }}">
+                        <img src="{{ req.property.image.url }}" alt="{{ req.property.title }}">
                       {% else %}
                         <div class="thumb-fallback"></div>
                       {% endif %}

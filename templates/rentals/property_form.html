@@ -22,7 +22,7 @@
       </p>
     </div>
 
-    <form method="post" novalidate>
+    <form method="post" enctype="multipart/form-data" novalidate>
       {% csrf_token %}
       {% if form.non_field_errors %}
         <div class="alert alert-error">{{ form.non_field_errors }}</div>
@@ -32,6 +32,20 @@
         <label for="{{ form.title.id_for_label }}">{{ form.title.label }}</label>
         {{ form.title }}
         {% if form.title.errors %}<div class="field-errors">{{ form.title.errors }}</div>{% endif %}
+      </div>
+
+      <div class="field-group">
+        <label for="{{ form.image.id_for_label }}">{{ form.image.label }}</label>
+        <div class="file-upload-box">
+          {% if is_edit and prop.image %}
+            <div class="current-image-preview">
+              <img src="{{ prop.image.url }}" alt="{{ prop.title }}">
+              <span class="subtle">Current photo</span>
+            </div>
+          {% endif %}
+          {{ form.image }}
+        </div>
+        {% if form.image.errors %}<div class="field-errors">{{ form.image.errors }}</div>{% endif %}
       </div>
 
       <div class="form-row-2">

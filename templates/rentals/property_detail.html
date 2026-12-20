@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% load static humanize %}
+{% load humanize %}
 
 {% block title %}{{ prop.title }} | RentLedger{% endblock %}
 
@@ -13,7 +13,7 @@
 
   <div class="detail-hero">
     {% if prop.image %}
-      <img src="{% static 'images/'|add:prop.image %}" alt="{{ prop.title }}">
+      <img src="{{ prop.image.url }}" alt="{{ prop.title }}">
     {% else %}
       <div class="media-fallback detail-fallback">
         <span class="ms ms-xl" aria-hidden="true">apartment</span>

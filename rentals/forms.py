@@ -8,6 +8,7 @@ class PropertyForm(forms.ModelForm):
         model = Property
         fields = (
             "title",
+            "image",
             "location",
             "price",
             "bedrooms",
@@ -20,6 +21,11 @@ class PropertyForm(forms.ModelForm):
                 attrs={
                     "placeholder": "Sunlit Corner Loft",
                     "autofocus": True,
+                }
+            ),
+            "image": forms.FileInput(
+                attrs={
+                    "accept": "image/*",
                 }
             ),
             "location": forms.TextInput(

@@ -1,5 +1,8 @@
+import shutil
 from decimal import Decimal
+from pathlib import Path
 
+from django.conf import settings
 from django.core.management.base import BaseCommand
 
 from rentals.models import Property, RentalRequest, User
@@ -22,6 +25,10 @@ class Command(BaseCommand):
         if not tenant.has_usable_password():
             tenant.set_password("demo12345")
             tenant.save(update_fields=["password"])
+
+        media_dir = Path(settings.MEDIA_ROOT) / "properties"
+        media_dir.mkdir(parents=True, exist_ok=True)
+        static_dir = Path(settings.BASE_DIR) / "static" / "images"
 
         listings = [
             (
@@ -97,6 +104,11 @@ class Command(BaseCommand):
             description,
             image,
         ) in listings:
+            src = static_dir / image
+            dst = media_dir / image
+            if src.exists() and not dst.exists():
+                shutil.copy2(src, dst)
+
             prop, _ = Property.objects.update_or_create(
                 title=title,
                 landlord=landlord,
@@ -107,7 +119,7 @@ class Command(BaseCommand):
                     "bathrooms": bathrooms,
                     "area_sqft": area_sqft,
                     "description": description,
-                    "image": image,
+                    "image": f"properties/{image}",
                 },
             )
             created_props.append(prop)

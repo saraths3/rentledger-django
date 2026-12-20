@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% load static humanize %}
+{% load humanize %}
 
 {% block title %}RentLedger — Find a home worth moving to{% endblock %}
 
@@ -96,7 +96,7 @@
               <div class="media-frame">
                 {% if prop.image %}
                   <img
-                    src="{% static 'images/'|add:prop.image %}"
+                    src="{{ prop.image.url }}"
                     alt="{{ prop.title }}"
                     loading="lazy"
                   >

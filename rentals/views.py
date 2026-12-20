@@ -108,7 +108,7 @@ def property_create(request):
         return HttpResponseForbidden("Only landlords can add properties.")
 
     if request.method == "POST":
-        form = PropertyForm(request.POST)
+        form = PropertyForm(request.POST, request.FILES)
         if form.is_valid():
             prop = form.save(commit=False)
             prop.landlord = request.user
@@ -135,7 +135,7 @@ def property_edit(request, property_id):
         return HttpResponseForbidden("You do not own this property.")
 
     if request.method == "POST":
-        form = PropertyForm(request.POST, instance=prop)
+        form = PropertyForm(request.POST, request.FILES, instance=prop)
         if form.is_valid():
             form.save()
             messages.success(request, f"Updated \"{prop.title}\".")

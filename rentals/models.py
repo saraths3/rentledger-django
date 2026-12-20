@@ -62,7 +62,7 @@ class Property(models.Model):
     bathrooms = models.PositiveSmallIntegerField(default=1)
     area_sqft = models.PositiveIntegerField(default=650)
     description = models.TextField(blank=True)
-    image = models.CharField(max_length=120, blank=True)
+    image = models.ImageField(upload_to="properties/", blank=True, null=True)
     landlord = models.ForeignKey(
         User,
         on_delete=models.CASCADE,

@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% load static humanize %}
+{% load humanize %}
 
 {% block title %}My Requests | RentLedger{% endblock %}
 
@@ -60,7 +60,7 @@
                   <div class="table-property">
                     <div class="thumb-wrap">
                       {% if req.property.image %}
-                        <img src="{% static 'images/'|add:req.property.image %}" alt="{{ req.property.title }}">
+                        <img src="{{ req.property.image.url }}" alt="{{ req.property.title }}">
                       {% else %}
                         <div class="thumb-fallback"></div>
                       {% endif %}
